@@ -1,0 +1,87 @@
+{
+  "brand": "DigitalVault",
+  "domain": "",
+  "support_email": "",
+  "gumroad_store": "https://digiitalvault.gumroad.com/",
+  "adsense_publisher_id": "",
+  "products": [
+    {
+      "id": "facebook-guide",
+      "name": "The Ultimate Facebook Monetization Guide",
+      "category": "eBooks",
+      "status": "available",
+      "price": "$9.99",
+      "url": "https://digiitalvault.gumroad.com/l/ionpro",
+      "checkout": "https://gumroad.com/checkout?product=ionpro&quantity=1",
+      "image": "facebook-guide.webp",
+      "alt": "Facebook Monetization A–Z, The Complete Creator Playbook, on a tablet",
+      "summary": "A practical A–Z guide to Facebook setup, AI-assisted content creation, audience growth and preparing for monetization.",
+      "format": "PDF eBook",
+      "details": "47 pages · 42 chapters · December 2026 edition",
+      "description": "Build a creator workflow from the beginning, without guessing what to do next. The guide walks through Page or professional profile setup, choosing a niche, creating original short-form content, publishing and reading insights. It explains how to check current monetization eligibility, protect your account and prepare for payouts.",
+      "contents": [
+        "Facebook Page and professional-mode setup",
+        "Niche selection and original-content ideas",
+        "Free and low-cost creator tools, editing and prompt frameworks",
+        "Publishing schedules, reach, audience retention and targeting a U.S. audience",
+        "Monetization readiness, payouts, compliance and cost management",
+        "A 30-day action plan, worksheets and script templates"
+      ],
+      "audience": "New creators who want a step-by-step foundation, or existing creators who want a more organized production and measurement routine.",
+      "note": "Independent educational resource. Monetization access, views and earnings are not guaranteed. Platform tools and eligibility rules can change.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "id": "creator-bundle",
+      "name": "Facebook Creator Premium Bundle",
+      "category": "Bundles",
+      "status": "coming-soon",
+      "price": "",
+      "url": "",
+      "checkout": "",
+      "image": "creator-bundle.webp",
+      "alt": "Facebook Creator Premium Bundle with the guide, AI video prompts and content calendar",
+      "summary": "The complete creator guide, 100 original non-POV video prompts and a 30-day content calendar in one toolkit.",
+      "format": "ZIP · PDF, TXT & Markdown",
+      "details": "6 digital files · 100 new prompts",
+      "description": "Take the guide's strategy into production with a structured original-content toolkit. Explore ten creative prompt categories, including miniature cooking, satisfying transformations, science-inspired visual concepts and dream interiors. Use the calendar and reusable prompt text to build a consistent, varied workflow.",
+      "contents": [
+        "Facebook Monetization A–Z eBook",
+        "100 original AI video prompts in PDF format",
+        "Copy-and-paste prompt text file",
+        "Printable 30-day content calendar and weekly performance log",
+        "Editable Markdown content calendar",
+        "Start-here instructions"
+      ],
+      "audience": "Faceless and AI-assisted creators who want varied creative concepts and practical scheduling tools instead of relying on a single POV style.",
+      "note": "Written prompt templates and guides only; generated videos, AI subscriptions and credits are not included. The separate 100-prompt collection excludes POV walking prompts. No views or earnings are guaranteed.",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "id": "winter-wallpaper",
+      "name": "Winter Wallpaper Prompt Bundle",
+      "category": "AI prompts",
+      "status": "coming-soon",
+      "price": "",
+      "url": "",
+      "checkout": "",
+      "image": "winter-wallpaper.webp",
+      "alt": "Example winter cityscape designs with snowy park, bridge and city streets",
+      "summary": "A collection of 200 written winter image prompts organized for mobile, desktop and general winter wallpaper designs.",
+      "format": "ZIP · CSV prompt files",
+      "details": "50 mobile · 50 desktop · 100 winter prompts",
+      "description": "Create your own winter wallpaper concepts with organized written AI-image prompts: cozy snowy cityscapes, winter landscapes and seasonal visual atmospheres. Choose a prompt, adapt the framing to your device and use the generator of your choice.",
+      "contents": [
+        "50 mobile wallpaper prompts in CSV",
+        "50 desktop wallpaper prompts in CSV",
+        "100 winter wallpaper prompts in CSV"
+      ],
+      "audience": "Wallpaper designers, AI-image enthusiasts and digital creators looking for imaginative winter art starting points.",
+      "note": "This is a written prompt collection, not a pack of finished wallpapers. The preview is illustrative. AI tools and generation credits are not included; check your chosen generator's output rights.",
+      "width": 1200,
+      "height": 675
+    }
+  ]
+}
