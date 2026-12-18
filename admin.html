@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'sha256-2TIUxc1QvkRMOW2Rz00TyPUHYx537Lp1p8Xrtt30A2Q='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products · DigitalVault</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font: 15px/1.5 system-ui;
+        color: #152c26;
+        background: #f5f6f1
+    }
+
+    header {
+        background: #12382f;
+        color: white
+    }
+
+    nav,
+    main {
+        width: min(1100px, 94%);
+        margin: auto
+    }
+
+    nav,
+    .row,
+    article,
+    .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap
+    }
+
+    nav {
+        padding: 19px 0
+    }
+
+    nav b {
+        font-size: 21px;
+        letter-spacing: -1px
+    }
+
+    nav span {
+        font-size: 13px;
+        color: #add7c9
+    }
+
+    nav a {
+        color: white;
+        font-weight: 600
+    }
+
+    main {
+        padding: 40px 0
+    }
+
+    .push {
+        margin-left: auto
+    }
+
+    h1,
+    h2,
+    p {
+        margin: 0
+    }
+
+    h1 {
+        font: 44px Georgia
+    }
+
+    h2 {
+        font: 32px Georgia
+    }
+
+    button,
+    .btn {
+        font: inherit;
+        font-weight: 650;
+        background: #fff;
+        border: 1px solid #d1dcd6;
+        padding: 10px 16px;
+        border-radius: 9px;
+        cursor: pointer;
+        color: #115949;
+        text-decoration: none
+    }
+
+    button:hover,
+    .btn:hover {
+        box-shadow: 0 2px 8px #0002
+    }
+
+    button:disabled {
+        opacity: .55
+    }
+
+    button.primary {
+        background: #09604a;
+        color: #fff
+    }
+
+    nav .btn {
+        background: #d4efce;
+        border: 0
+    }
+
+    .toolbar {
+        margin: 25px 0 16px
+    }
+
+    .toolbar input {
+        max-width: 370px
+    }
+
+    .muted,
+    small {
+        font-size: 14px;
+        color: #536861
+    }
+
+    .list {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #dbe3db;
+        overflow: hidden
+    }
+
+    article {
+        padding: 19px;
+        gap: 20px
+    }
+
+    article+article {
+        border-top: 1px solid #e3eae4
+    }
+
+    article img {
+        width: 128px;
+        height: 76px;
+        border-radius: 8px;
+        object-fit: cover
+    }
+
+    article strong {
+        display: block;
+        font-size: 16px
+    }
+
+    .info {
+        flex: 1;
+        min-width: 150px
+    }
+
+    article span {
+        background: #f4efdf;
+        color: #725426;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 16px;
+        font-weight: 650
+    }
+
+    .live {
+        background: #ddf2e5;
+        color: #125542
+    }
+
+    .cost {
+        min-width: 65px
+    }
+
+    aside {
+        margin-top: 24px;
+        background: #e5efe7;
+        border-radius: 12px;
+        padding: 20px
+    }
+
+    dialog {
+        max-width: 760px;
+        width: 96%;
+        max-height: 94vh;
+        border: 0;
+        padding: 0;
+        border-radius: 18px;
+        color: inherit
+    }
+
+    dialog::backdrop {
+        background: #0c291e88
+    }
+
+    form {
+        padding: 26px
+    }
+
+    label {
+        display: block;
+        font-weight: 650;
+        font-size: 14px
+    }
+
+    input,
+    textarea,
+    select {
+        display: block;
+        background: white;
+        color: inherit;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #c7d4cd;
+        border-radius: 8px;
+        padding: 11px;
+        font: 15px system-ui;
+        margin-top: 5px
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 78px
+    }
+
+    .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 18px 0
+    }
+
+    .wide {
+        grid-column: 1/-1
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: #155644
+    }
+
+    #preview {
+        width: 136px;
+        border-radius: 8px
+    }
+
+    input[type=checkbox] {
+        display: inline;
+        width: auto;
+        margin: 0 6px 0 0
+    }
+
+    footer {
+        background: white;
+        padding: 13px 0;
+        position: sticky;
+        bottom: 0;
+        border-top: 1px solid #ddd;
+        margin-top: 15px
+    }
+
+    .danger,
+    #error {
+        color: #a32427
+    }
+
+    #error {
+        font-weight: 650
+    }
+
+    #msg {
+        font-weight: 600;
+        color: #075f47
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+        outline: 3px solid #bc7411;
+        outline-offset: 2px
+    }
+
+    small {
+        display: block;
+        font-weight: 400
+    }
+
+    #empty {
+        padding: 20px
+    }
+
+    @media(max-width:640px) {
+        nav span {
+            display: none
+        }
+
+        nav b {
+            width: 100%
+        }
+
+        nav .push {
+            margin-left: 0
+        }
+
+        .fields {
+            grid-template-columns: 1fr
+        }
+
+        article {
+            gap: 10px
+        }
+
+        article img {
+            width: 85px;
+            height: 65px
+        }
+
+        .info {
+            min-width: 55%
+        }
+
+        article button {
+            margin-left: auto
+        }
+
+        form {
+            padding: 16px
+        }
+
+        h1 {
+            font-size: 34px
+        }
+
+        footer {
+            position: static
+        }
+    }
+</style>
+<header>
+    <nav><b>DigitalVault</b><span>Product manager</span><a class="push" href="./" target="_blank" rel="noopener">View
+            store ↗</a><button id="lock" hidden>Disconnect</button></nav>
+</header>
+<main>
+    <section id="login">
+        <h1>Manage your store</h1>
+        <p>DigiitalVault / DigitalVault</p>
+        <aside><b>Connect your GitHub account</b>
+            <p>Use a short-lived <a href="https://github.com/settings/personal-access-tokens/new" target="_blank"
+                    rel="noopener noreferrer">fine-grained token</a> restricted to this repository with Contents read
+                and write access. Only use this on a trusted copy of the editor. Never add a token to your repository.
+            </p><label>GitHub token<input type="password" id="key" autocomplete="off"
+                    spellcheck="false"></label><br><button class="primary" id="connect">Load products</button>
+            <p id="status" role="status"></p><small>The editor keeps the token in memory only. Disconnect or close this
+                tab when finished.</small>
+        </aside>
+    </section>
+    <section id="workspace" hidden>
+        <div class="row">
+            <h1>Products</h1><button class="primary push" id="add" disabled>＋ Add product</button>
+        </div>
+        <div class="toolbar"><input type="search" id="search" placeholder="Search by name or category"
+                aria-label="Search products"><span class="muted push" id="count"></span></div>
+        <p id="msg" role="status"></p>
+        <div id="list" class="list"></div>
+        <aside><b id="branch"></b>
+            <p>Each confirmed change creates a GitHub commit. Upload paid files and set the actual price on Gumroad.
+                Only add public covers here.</p>
+        </aside>
+    </section>
+</main>
+<dialog id="editor" aria-labelledby="title">
+    <form id="form">
+        <div class="row">
+            <h2 id="title">Add product</h2><button type="button" id="close" class="push"
+                aria-label="Close editor">✕</button>
+        </div>
+        <div class="fields">
+            <label class="wide">Product name<input name="name" required maxlength="160"></label>
+            <label>Category<input name="category" required list="categories" placeholder="eBooks"><datalist
+                    id="categories"></datalist></label>
+            <label>Format<input name="format" required placeholder="PDF, ZIP, CSV…"></label>
+            <label class="wide">Short description<textarea name="summary" required maxlength="650"></textarea></label>
+            <label>Availability<select name="status">
+                    <option value="coming-soon">Coming soon</option>
+                    <option value="available">Available to buy</option>
+                </select></label>
+            <label>Display price in USD<input name="price" placeholder="Shown on Gumroad if blank"
+                    inputmode="decimal"></label>
+            <label class="wide">Gumroad product link<input type="url" name="url"
+                    placeholder="https://yourstore.gumroad.com/l/product-code"><small>Required for available products.
+                    Changing the link clears the previous checkout override.</small></label>
+            <label>Cover image<input type="file" id="file" accept="image/png,image/webp,image/jpeg"><small>PNG, JPEG or
+                    WebP. Leave blank to keep the current cover.</small></label><img id="preview"
+                alt="Selected cover preview" hidden>
+            <label class="wide">What’s included<textarea name="contents"
+                    placeholder="One item per line"></textarea></label>
+            <label class="wide"><input type="checkbox" name="first">Move to the top of the catalog<small>The first
+                    available product appears on the homepage banner.</small></label>
+        </div>
+        <details id="advanced">
+            <summary>More details and direct checkout</summary>
+            <div class="fields"><label class="wide">Long description<textarea
+                        name="description"></textarea></label><label>File details<input name="details"
+                        placeholder="47 pages"></label><label>Image description<input name="alt"></label><label
+                    class="wide">Who it’s for<input name="audience"></label><label class="wide">Buyer notes<textarea
+                        name="note"></textarea></label><label class="wide">Verified Gumroad checkout URL
+                    (optional)<input type="url" name="checkout"><small>Leave empty to send buyers to the Gumroad product
+                        listing.</small></label></div>
+        </details>
+        <footer>
+            <p id="error" role="alert"></p>
+            <div class="row"><button type="button" id="remove" class="danger">Remove</button><button type="button"
+                    class="push" id="cancel">Cancel</button><button type="submit" id="save" class="primary">Review &
+                    publish</button></div>
+        </footer>
+    </form>
+</dialog>
+<script>
+    const $ = id => document.getElementById(id), form = $('form'), editor = $('editor'), field = k => form.elements.namedItem(k);
+    let catalog, current, cover = '', busy = false, dirty = false, loading = false;
+    function node(tag, text, cls) { const n = document.createElement(tag); n.textContent = text || ''; n.className = cls || ''; return n }
+    function render(data) {
+        catalog = data; $('add').disabled = false;
+        const query = $('search').value.toLowerCase().trim(), list = $('list'); list.replaceChildren();
+        $('categories').replaceChildren(...Array.from(new Set(data.products.map(p => p.category))).map(x => new Option(x, x)));
+        for (const p of data.products) {
+            if (!(p.name + ' ' + p.category).toLowerCase().includes(query)) continue;
+            const row = node('article'), im = node('img'), info = node('div', '', 'info'), live = p.status === 'available', btn = node('button', 'Edit');
+            im.src = p.image; im.alt = ''; info.append(node('strong', p.name), node('small', p.category + ' · ' + p.format)); btn.onclick = () => edit(p); btn.setAttribute('aria-label', 'Edit ' + p.name);
+            row.append(im, info, node('span', live ? 'Available' : 'Coming soon', live ? 'live' : ''), node('b', live ? p.price || 'Gumroad' : '—', 'cost'), btn); list.append(row)
+        }
+        $('count').textContent = list.childElementCount + ' of ' + data.products.length + ' products';
+        if (!list.childElementCount) list.append(node('article', 'No products match your search.'))
+    }
+    function edit(p) {
+        current = p; cover = ''; dirty = false; form.reset(); $('advanced').open = false; $('error').textContent = ''; $('title').textContent = p ? 'Edit product' : 'Add product';
+        $('remove').hidden = !p || catalog.products.length === 1; $('preview').hidden = !p;
+        if (p) {
+            for (const k of Object.keys(p)) { if (field(k)) field(k).value = k === 'contents' ? p.contents.join('\n') : p[k] }
+            $('preview').src = p.image
+        }
+        $('file').required = !p; field('url').required = field('status').value === 'available'; editor.showModal(); editor.scrollTop = 0
+    }
+    $('file').onchange = async () => {
+        const f = $('file').files[0]; cover = ''; if (!f) return;
+        loading = true; $('save').disabled = true; $('file').disabled = true; $('error').textContent = '';
+        try {
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 20000000) throw Error('Choose a PNG, JPEG or WebP under 20 MB.');
+            const img = await createImageBitmap(f), ratio = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * ratio)); c.height = Math.max(1, Math.round(img.height * ratio)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); img.close();
+            const url = c.toDataURL('image/png'); cover = url.split(',')[1]; $('preview').src = url; $('preview').hidden = false
+        } catch (e) { $('error').textContent = 'Could not read cover. Choose a PNG, JPEG or WebP under 20 MB.'; $('file').value = ''; $('file').required = true }
+        finally { loading = false; $('save').disabled = false; $('file').disabled = false }
+    };
+    field('status').onchange = () => field('url').required = field('status').value === 'available';
+    field('url').oninput = () => field('checkout').value = '';
+    form.oninput = () => dirty = true;
+    form.addEventListener('invalid', () => { $('advanced').open = true }, true);
+    function closeEditor() { if (!busy && !loading && (!dirty || confirm('Discard unsaved edits?'))) editor.close() }
+    editor.oncancel = e => { e.preventDefault(); closeEditor() }; $('cancel').onclick = $('close').onclick = closeEditor;
+    $('search').oninput = () => catalog && render(catalog); $('add').onclick = () => edit(null);
+    const repo = 'DigiitalVault/DigitalVault', api = 'https://api.github.com/repos/' + repo;
+    let token = '', branch = '', head = '', prefix = '', tree, files, cache;
+    const expect = (ok, msg) => { if (!ok) throw Error(msg) };
+    async function gh(path = '', body, method = 'POST') {
+        const r = await fetch(api + path, { method: body ? method : 'GET', cache: 'no-store', redirect: 'error', credentials: 'omit', headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+        const j = await r.json(); expect(r.ok, 'GitHub ' + r.status + ' — ' + (j.message || 'Request failed') + (r.status === 403 ? ' Check repository access and Contents permission.' : '')); return j
+    }
+    const ref = () => '/heads/' + branch.split('/').map(encodeURIComponent).join('/');
+    function doc(s) { return new DOMParser().parseFromString(s, 'text/html') }
+    const attr = (n, k) => n?.getAttribute(k) || '', txt = (n, s) => n.querySelector(s)?.textContent.trim() || '';
+    async function read(name) {
+        if (cache.has(name)) return cache.get(name);
+        const f = files.get(prefix + name); expect(f?.type === 'blob', name + ' missing. Check the store layout.');
+        const b = await gh('/git/blobs/' + f.sha); const html = new TextDecoder().decode(Uint8Array.from(atob(b.content), c => c.charCodeAt(0))); cache.set(name, html); return html
+    }
+    function parseCard(card) {
+        const page = attr(card.querySelector('h3 a'), 'href'), image = attr(card.querySelector('img'), 'src');
+        expect(/^product-[a-z0-9-]+\.html$/.test(page) && /^assets\/[a-zA-Z0-9_.-]+$/.test(image), 'Unrecognized product layout. No changes made.');
+        const [format, ...parts] = txt(card, '.format').split(' · ');
+        return { page, image, name: txt(card, 'h3'), category: txt(card, '.category'), format, details: parts.join(' · '), summary: txt(card, '.card-body p'), status: card.querySelector('.status.live') ? 'available' : 'coming-soon', price: txt(card, '.price'), alt: attr(card.querySelector('img'), 'alt') }
+    }
+    async function load() {
+        branch = (await gh()).default_branch;
+        head = (await gh('/git/ref' + ref())).object.sha;
+        tree = (await gh('/git/commits/' + head)).tree.sha;
+        const t = await gh('/git/trees/' + tree + '?recursive=1'); expect(!t.truncated, 'Repository exceeds tree limit.');
+        files = new Map(t.tree.map(f => [f.path, f])); cache = new Map;
+        const roots = ['', 'site/', 'docs/', 'public/', 'DigitalVault/site/'].filter(p => files.has(p + 'index.html') && files.has(p + 'shop.html'));
+        expect(roots.length === 1, 'Cannot identify one DigitalVault shop folder.'); prefix = roots[0];
+        const shop = doc(await read('shop.html')), home = doc(await read('index.html'));
+        const products = [...shop.querySelectorAll('[data-product-card]')].map(parseCard);
+        expect(products.length && JSON.stringify(products.map(p => p.page)) === JSON.stringify([...home.querySelectorAll('[data-product-card]')].map(c => parseCard(c).page)), 'Store pages differ from the DigitalVault template. No changes made.');
+        $('branch').textContent = repo + ' · ' + branch + ' · /' + prefix;
+        render({ products }); $('workspace').hidden = false; $('login').hidden = true; $('lock').hidden = false
+    }
+    $('connect').onclick = async () => {
+        if (window.top !== window.self || !(location.protocol === 'https:' || location.protocol === 'file:' || location.hostname === 'localhost')) return $('status').textContent = 'Open the trusted editor directly over HTTPS.';
+        token = $('key').value.trim(); $('key').value = ''; if (!token) return $('status').textContent = 'Enter your repository token.';
+        $('connect').disabled = true; $('status').textContent = 'Reading your catalog…';
+        try { await load() } catch (e) { token = ''; $('status').textContent = e.message } finally { $('connect').disabled = false }
+    };
+    $('lock').onclick = () => { token = ''; location.reload() };
+    window.addEventListener('pagehide', () => { token = ''; $('key').value = '' });
+    window.addEventListener('pageshow', e => { if (e.persisted) location.reload() });
+    const openForm = edit;
+    edit = async p => {
+        if (busy) return; busy = true;
+        try {
+            if (p) {
+                const d = doc(await read(p.page)), a = d.querySelector('.product-content article');
+                expect(a && d.querySelector('.buy-panel'), 'Unsupported detail page.');
+                p.contents = [...a.querySelectorAll('li')].map(n => n.textContent); p.description = txt(a, 'p'); p.audience = txt(a, 'p:last-child').replace(/^Who it’s for:\s*/, ''); p.note = txt(d, '.notice');
+                const links = [...d.querySelectorAll('.buy-panel a')].map(n => attr(n, 'href'));
+                p.url = links.find(x => x.includes('/l/')) || ''; p.checkout = links.find(x => x.includes('/checkout?')) || '';
+            } openForm(p)
+        } catch (e) { $('msg').textContent = e.message } finally { busy = false }
+    };
+    function esc(v) { return String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+    function validate(p) {
+        for (const k of ['name', 'category', 'format', 'summary']) expect(p[k], 'Complete the required fields.');
+        if (p.price) { expect(/^\$?\d{1,7}(\.\d{1,2})?$/.test(p.price), 'Use a price like 9.99.'); p.price = '$' + Number(p.price.replace('$', '')).toFixed(2) }
+        if (p.url || p.status === 'available') {
+            const u = new URL(p.url); expect(u.protocol === 'https:' && /(^|\.)gumroad\.com$/.test(u.hostname) && !u.username && !u.password && /^\/l\/[^/]+\/?$/.test(u.pathname), 'Use a Gumroad product URL with /l/ in it.');
+            if (p.checkout) { const c = new URL(p.checkout); expect(c.origin === 'https://gumroad.com' && c.pathname === '/checkout' && c.searchParams.get('product') === u.pathname.split('/')[2], 'Clear or correct the direct checkout URL.') }
+        } else expect(!p.checkout, 'Enter the product listing URL first.')
+    }
+    function cardHTML(p) {
+        const live = p.status === 'available', text = esc(p.name), meta = esc([p.format, p.details].filter(Boolean).join(' · '));
+        return '<article class="product-card" data-product-card data-category="' + esc(p.category) + '" data-search="' + esc([p.name, p.category, p.summary, p.format, p.details].join(' ')) + '"><a class="card-image" href="' + p.page + '"><img loading="lazy" src="' + p.image + '" alt="' + esc(p.alt || p.name) + '"></a><div class="card-body"><div class="card-meta"><span class="category">' + esc(p.category) + '</span><span class="status' + (live ? ' live' : '') + '">' + (live ? 'Available' : 'Coming soon') + '</span></div><h3><a href="' + p.page + '">' + text + '</a></h3><p>' + esc(p.summary) + '</p><div class="format">' + meta + '</div><div class="card-end">' + (live ? '<span class="price">' + esc(p.price || 'On Gumroad') + '</span><a class="btn small" href="' + esc(p.checkout || p.url) + '">Buy now ↗</a>' : '<span class="upcoming">Not yet for sale</span><a class="btn subtle small" href="' + p.page + '">View details</a>') + '</div></div></article>'
+    }
+    const serialize = d => '<!doctype html>\n' + d.documentElement.outerHTML;
+    function detail(template, p, isNew) {
+        const d = doc(template), live = p.status === 'available', set = (s, v) => { const n = d.querySelector(s); expect(n, 'Unsupported product template: ' + s); n.textContent = v };
+        d.title = p.name + ' | DigitalVault';
+        for (const n of d.querySelectorAll('meta[name="description"],meta[property="og:description"]')) n.content = p.summary;
+        for (const n of d.querySelectorAll('meta[property="og:title"]')) n.content = d.title;
+        d.querySelectorAll('script[type="application/ld+json"],meta[property="og:image"]').forEach(n => n.remove());
+        if (isNew) d.querySelectorAll('link[rel=canonical],meta[property="og:url"]').forEach(n => n.remove());
+        set('h1', p.name); set('.breadcrumbs [aria-current]', p.name); set('.category', p.category); set('.status', live ? 'Available' : 'Coming soon'); d.querySelector('.status').classList.toggle('live', live);
+        set('.summary', p.summary); set('.format', [p.format, p.details].filter(Boolean).join(' · ')); const im = d.querySelector('.product-art img'); im.setAttribute('src', p.image); im.alt = p.alt || p.name; im.removeAttribute('width'); im.removeAttribute('height');
+        d.querySelector('.buy-panel').innerHTML = live ? '<strong class="price">' + esc(p.price || 'Price on Gumroad') + '</strong><a class="btn full" href="' + esc(p.checkout || p.url) + '">Buy on Gumroad ↗</a><a href="' + esc(p.url) + '">View current Gumroad listing</a><small>Final pricing and digital delivery through Gumroad.</small>' : '<h3>Coming soon</h3><a href="shop.html">Browse the shop</a>';
+        d.querySelector('.product-content article').innerHTML = '<h2>Product details</h2><p>' + esc(p.description || p.summary) + '</p><ul class="check-list">' + p.contents.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + (p.audience ? '<strong>Who it’s for:</strong> ' + esc(p.audience) : '') + '</p>';
+        set('.notice', p.note || 'Please check the file format before purchasing.');
+        return serialize(d)
+    }
+    async function save(remove) {
+        if (busy || loading) return; busy = true; $('save').disabled = true; $('error').textContent = ''; let sent = false;
+        try {
+            const p = Object.fromEntries(new FormData(form)); for (const k in p) p[k] = p[k].trim();
+            if (!remove) validate(p);
+            const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56) || 'item';
+            p.page = current?.page || 'product-' + slug + '.html';
+            if (!current) expect(!files.has(prefix + p.page), 'A page with this name already exists.');
+            p.image = cover ? 'assets/cover-' + crypto.randomUUID() + '.png' : current?.image;
+            p.contents = p.contents.split('\n').map(v => v.trim()).filter(Boolean);
+            const changes = [], put = (name, content) => changes.push({ path: prefix + name, mode: '100644', type: 'blob', content });
+            const old = catalog.products, items = old.filter(x => x.page !== p.page);
+            if (!remove) items.splice(p.first ? 0 : current ? old.indexOf(current) : items.length, 0, p);
+            expect(items.length, 'Keep at least one product.');
+            for (const filename of ['shop.html', 'index.html']) {
+                const d = doc(cache.get(filename)), grid = d.querySelector('.catalog-grid'); expect(grid, 'Catalog grid missing.');
+                const cards = new Map([...grid.querySelectorAll('[data-product-card]')].map(c => [parseCard(c).page, c.outerHTML]));
+                grid.innerHTML = items.map(i => i === p ? cardHTML(p) : cards.get(i.page)).join('');
+                if (filename === 'shop.html') {
+                    d.querySelector('.filter-list').innerHTML = ['All', ...new Set(items.map(i => i.category))].map(v => '<button type="button" class="filter" data-filter="' + esc(v) + '" aria-pressed="' + (v === 'All') + '">' + esc(v) + '</button>').join('');
+                    d.querySelector('#result-count').textContent = items.length + ' products found'
+                } else {
+                    const f = items.find(i => i.status === 'available') || items[0], hero = d.querySelector('.hero-media');
+                    if (hero && (f === p || attr(hero, 'href') === p.page || p.first)) {
+                        hero.setAttribute('href', f.page); hero.innerHTML = '<img src="' + f.image + '" alt="' + esc(f.alt || f.name) + '"><div class="hero-media-caption"><span>' + esc(f.name) + '</span><span>' + esc(f.status === 'available' && f.price || 'View details') + ' ↗</span></div>'
+                    }
+                }
+                put(filename, serialize(d))
+            }
+            if (remove) changes.push({ path: prefix + p.page, mode: '100644', type: 'blob', sha: null });
+            else put(p.page, detail(await read(current?.page || old[0].page), p, !current));
+            const action = remove ? 'Remove' : current ? 'Update' : 'Add';
+            if (!confirm(action + ' “' + (remove ? current.name : p.name) + '” on ' + repo + ' (' + branch + ')?\n\n' + changes.map(c => c.path).join('\n') + (cover && !remove ? '\n' + prefix + p.image : '') + '\n\nThis commit may trigger deployment.')) return;
+            $('error').textContent = 'Publishing…';
+            expect((await gh('/git/ref' + ref())).object.sha === head, 'Repository changed. Reload the editor before publishing.');
+            if (cover && !remove) {
+                const blob = await gh('/git/blobs', { content: cover, encoding: 'base64' }); changes.push({ path: prefix + p.image, type: 'blob', mode: '100644', sha: blob.sha })
+            }
+            const next = await gh('/git/trees', { base_tree: tree, tree: changes });
+            const commit = await gh('/git/commits', { message: action + ' DigitalVault product ' + p.page, tree: next.sha, parents: [head] });
+            sent = true; await gh('/git/refs' + ref(), { sha: commit.sha, force: false }, 'PATCH');
+            editor.close(); $('msg').textContent = 'Published commit ' + commit.sha.slice(0, 8) + '. Check your deployment.';
+            try { await load() } catch (e) { $('msg').textContent += ' Reload to refresh the catalog.'; $('add').disabled = true; $('list').replaceChildren() }
+        } catch (e) { $('error').textContent = e.message + (sent ? ' Check GitHub before retrying.' : ''); $('error').scrollIntoView({ block: 'nearest' }) }
+        finally { busy = false; $('save').disabled = false }
+    }
+    form.onsubmit = e => { e.preventDefault(); save(false) };
+    $('remove').onclick = () => { if (current) save(true) };
+</script>
+
+</html>
