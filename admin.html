@@ -360,7 +360,7 @@
             </p>
             <form id="access" style="padding:16px 0 0"><label>GitHub token<input required disabled type="password"
                         id="key" autocomplete="off" spellcheck="false"></label><br><button class="primary" id="connect"
-                    type="submit" disabled>Load products</button></form>
+                    type="submit">Load products</button></form>
             <p id="status" role="status" style="margin:12px 0;font-weight:bold">Editor did not start. Open the original
                 file directly in Chrome with JavaScript enabled. If you edited the file, replace it with the unmodified
                 download.</p><small>The editor keeps the token in memory only. Disconnect or close this tab when
@@ -430,7 +430,7 @@
 </dialog>
 <script>
     (function () {
-        'use strict';
+    
         try {
             const $ = id => document.getElementById(id), form = $('form'), editor = $('editor'), field = k => form.elements.namedItem(k);
             let catalog, current, cover = '', busy = false, dirty = false, loading = false;
